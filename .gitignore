@@ -27,3 +27,7 @@ android/local.properties
 
 # NOTE: public/ is deliberately NOT ignored. It holds the built site that
 # Cloudflare Pages serves directly, so it has to be committed.
+
+# Private internal handbook — margin, strategy, talking points.
+# Kept local, never pushed to the public repo.
+handbook/

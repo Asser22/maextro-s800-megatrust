@@ -600,7 +600,7 @@ final CarListing car = const CarListing(
   whatsapp: '+13215039948',
   whatsappDisplay: '+1 (321) 503-9948',
   email: 'hello@megatrust.net',
-  siteUrl: 'https://s800-alexandria.netlify.app', // ✏️ set to your final URL
+  siteUrl: 'https://maextro-s800-megatrustcompany.asserjobsearch.workers.dev', // ✏️ replace with megatrust.net when the domain is ready
   showroomNote:
       'Viewings and specification meetings are by appointment. We will walk you '
       'through the full order sheet, the landed cost line by line, and the '
