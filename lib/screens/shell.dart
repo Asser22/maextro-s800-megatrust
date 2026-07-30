@@ -137,7 +137,6 @@ class _TopBar extends StatelessWidget {
                           Image.asset(
                             'assets/brand/mega-trust-light.png',
                             height: 30,
-                            filterQuality: FilterQuality.medium,
                           ),
                           if (showMarque) ...[
                             const SizedBox(width: Gap.sm),
@@ -195,11 +194,11 @@ class _TopBar extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: Gap.sm, vertical: 9),
                         decoration:
                             BoxDecoration(border: Border.all(color: AppColors.champagneDeep)),
-                        child: Row(
+                        child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.chat_outlined, size: 13, color: AppColors.champagne),
-                            const SizedBox(width: 6),
+                            Icon(Icons.chat_outlined, size: 13, color: AppColors.champagne),
+                            SizedBox(width: 6),
                             Caps('Enquire', color: AppColors.champagne, size: 10),
                           ],
                         ),

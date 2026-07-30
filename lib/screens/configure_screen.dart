@@ -22,7 +22,7 @@ class ConfigureScreen extends StatelessWidget {
     final wide = tier.isExpanded;
 
     final controls = <Widget>[
-      _Step(number: '01', title: 'Powertrain & cabin'),
+      const _Step(number: '01', title: 'Powertrain & cabin'),
       const SizedBox(height: Gap.md),
       for (final v in car.variants)
         _VariantRow(
@@ -34,7 +34,7 @@ class ConfigureScreen extends StatelessWidget {
           },
         ),
       const SizedBox(height: Gap.xl),
-      _Step(number: '02', title: 'Exterior finish'),
+      const _Step(number: '02', title: 'Exterior finish'),
       const SizedBox(height: Gap.md),
       Wrap(
         spacing: Gap.sm,
@@ -52,7 +52,7 @@ class ConfigureScreen extends StatelessWidget {
         ],
       ),
       const SizedBox(height: Gap.xl),
-      _Step(number: '03', title: 'Cabin'),
+      const _Step(number: '03', title: 'Cabin'),
       const SizedBox(height: Gap.md),
       for (final i in car.interiors)
         _InteriorRow(
@@ -282,7 +282,6 @@ class _Step extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Caps(number, color: AppColors.champagneDeep),
         const SizedBox(width: Gap.sm),
@@ -524,7 +523,6 @@ class _Summary extends StatelessWidget {
 
     return Panel(
       accent: true,
-      padding: const EdgeInsets.all(Gap.md),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

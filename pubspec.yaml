@@ -28,15 +28,12 @@ flutter:
 
   fonts:
     # Bodoni Moda, pinned to optical size 72 — hairline serifs and extreme
-    # stroke contrast. Display sizes only; it is unreadable small.
+    # stroke contrast. Display sizes only; it is unreadable small. The design
+    # deliberately never sets it bold, so only the regular cut is bundled.
     - family: Display
       fonts:
         - asset: assets/fonts/Bodoni-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Bodoni-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Bodoni-SemiBold.ttf
-          weight: 600
     # Jost — geometric sans in the Futura lineage. The classic counterpart to
     # a Didone, and it carries small tracked-out capitals well.
     - family: Sans

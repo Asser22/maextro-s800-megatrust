@@ -16,7 +16,7 @@ import '../models/car.dart';
 // ║  ✏️  = set this to your own commercial numbers before going live.        ║
 // ╚══════════════════════════════════════════════════════════════════════════╝
 
-final CarListing car = CarListing(
+final CarListing car = const CarListing(
   // ── Identity ──────────────────────────────────────────────────────────────
   brand: 'MAEXTRO',
   brandNative: '尊界',
@@ -45,7 +45,7 @@ final CarListing car = CarListing(
   // 2026 model year, using the manufacturer's own trim names (星光 Starlight,
   // 星辉 Xinghui, 星耀 Xingyao). Prices are the 2026 Chinese list prices.
   // Performance and range are CLTC / manufacturer-claimed.
-  variants: const [
+  variants: [
     Variant(
       name: 'Starlight Premium',
       powertrain: Powertrain.bev,
@@ -149,7 +149,7 @@ final CarListing car = CarListing(
   ],
 
   // ── Specification ─────────────────────────────────────────────────────────
-  specGroups: const [
+  specGroups: [
     SpecGroup(
       title: 'Body & Dimensions',
       items: [
@@ -234,7 +234,7 @@ final CarListing car = CarListing(
   ],
 
   // ── Equipment worth a photograph ──────────────────────────────────────────
-  features: const [
+  features: [
     FeatureItem(
       title: 'Rear Zero-Gravity Lounge',
       description:
@@ -356,7 +356,7 @@ final CarListing car = CarListing(
   // The S800 is sold as a two-tone car, and each option below points at a
   // photograph of the car actually wearing it — so the configurator swaps real
   // imagery instead of tinting one picture.
-  paints: const [
+  paints: [
     PaintOption(
       name: 'Obsidian over Champagne',
       swatch: Color(0xFF14120F),
@@ -388,7 +388,7 @@ final CarListing car = CarListing(
     ),
   ],
 
-  interiors: const [
+  interiors: [
     InteriorOption(
       name: 'Cognac',
       material: 'Quilted semi-aniline hide · open-pore walnut',
@@ -417,7 +417,7 @@ final CarListing car = CarListing(
   ],
 
   // ── Photography ───────────────────────────────────────────────────────────
-  photos: const [
+  photos: [
     GalleryPhoto(
       asset: 'assets/car/exterior-front.webp',
       caption: 'Front three-quarter · Obsidian over Champagne',
@@ -473,7 +473,7 @@ final CarListing car = CarListing(
   ],
 
   // ── Order to delivery ✏️ set your real lead times ─────────────────────────
-  stages: const [
+  stages: [
     ImportStage(
       title: 'Specification & reservation',
       detail:
@@ -526,7 +526,7 @@ final CarListing car = CarListing(
   ],
 
   // ── What the buyer is promised ✏️ only keep what you can actually honour ──
-  assurances: const [
+  assurances: [
     Assurance(
       'Factory new, zero kilometres',
       'Delivered sealed from the production line. Not a demonstrator, not a '
@@ -566,7 +566,7 @@ final CarListing car = CarListing(
   ],
 
   // ── Cross-shopped against ─────────────────────────────────────────────────
-  rivals: const [
+  rivals: [
     Rival(name: 'Maybach S 680', powerHp: 612, zeroToHundred: 4.5, wheelbaseMm: 3396, rangeKm: 0),
     Rival(name: 'BMW i7 M70', powerHp: 660, zeroToHundred: 3.7, wheelbaseMm: 3215, rangeKm: 560),
     Rival(name: 'Bentley Flying Spur', powerHp: 771, zeroToHundred: 3.8, wheelbaseMm: 3194, rangeKm: 0),
@@ -577,7 +577,7 @@ final CarListing car = CarListing(
   // powertrain, battery capacity and the agreements in force on the day of
   // clearance. Get these six numbers from your clearing agent and put them
   // here. Every one of them is also editable live on the Order screen.
-  costing: const ImportCosting(
+  costing: ImportCosting(
     egpPerRmb: 6.90,
     freightUsd: 3800,
     usdToEgp: 48.50,

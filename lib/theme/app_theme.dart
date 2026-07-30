@@ -36,8 +36,6 @@ abstract final class AppColors {
 
   /// Brushed-metal sweep for rules, keylines and the accent hairline.
   static const gilt = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
     colors: [champagneDeep, champagneLight, champagne],
     stops: [0, 0.45, 1],
   );
@@ -150,7 +148,7 @@ abstract final class AppTheme {
           color: AppColors.bone,
         ),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        shape: RoundedRectangleBorder(),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {

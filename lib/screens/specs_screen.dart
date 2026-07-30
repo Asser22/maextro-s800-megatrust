@@ -75,7 +75,7 @@ class _SpecsScreenState extends State<SpecsScreen> {
               padding: EdgeInsets.only(right: Gap.xs),
               child: Icon(Icons.search_rounded, size: 16, color: AppColors.boneFaint),
             ),
-            prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+            prefixIconConstraints: const BoxConstraints(),
             suffixIcon: _query.isEmpty
                 ? null
                 : GestureDetector(
@@ -237,7 +237,7 @@ class _Range extends StatelessWidget {
                             style: t.titleMedium!.copyWith(color: AppColors.champagne),
                           ),
                           if (v.priceProvisional)
-                            Caps('provisional', color: AppColors.amber, size: 8.5),
+                            const Caps('provisional', color: AppColors.amber, size: 8.5),
                         ],
                       ),
                     ],

@@ -40,7 +40,6 @@ class _OrderScreenState extends State<OrderScreen> {
         // ── Headline ───────────────────────────────────────────────────────
         Panel(
           accent: true,
-          padding: const EdgeInsets.all(Gap.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -280,7 +279,6 @@ class _Assumptions extends StatelessWidget {
               value: c.freightUsd,
               min: 1000,
               max: 12000,
-              decimals: 0,
               prefix: r'$',
               onChanged: (v) => s.costing = c.copyWith(freightUsd: v),
             ),
@@ -289,7 +287,6 @@ class _Assumptions extends StatelessWidget {
               value: c.customsDutyRate * 100,
               min: 0,
               max: 150,
-              decimals: 0,
               suffix: '%',
               onChanged: (v) => s.costing = c.copyWith(customsDutyRate: v / 100),
             ),
@@ -298,7 +295,6 @@ class _Assumptions extends StatelessWidget {
               value: c.vatRate * 100,
               min: 0,
               max: 40,
-              decimals: 0,
               suffix: '%',
               onChanged: (v) => s.costing = c.copyWith(vatRate: v / 100),
             ),
@@ -307,7 +303,6 @@ class _Assumptions extends StatelessWidget {
               value: c.clearanceEgp,
               min: 0,
               max: 1500000,
-              decimals: 0,
               prefix: 'EGP ',
               onChanged: (v) => s.costing = c.copyWith(clearanceEgp: v),
             ),
@@ -316,7 +311,6 @@ class _Assumptions extends StatelessWidget {
               value: c.dealerMarginRate * 100,
               min: 0,
               max: 40,
-              decimals: 0,
               suffix: '%',
               onChanged: (v) => s.costing = c.copyWith(dealerMarginRate: v / 100),
             ),

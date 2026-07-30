@@ -266,19 +266,25 @@ in `assets/fonts/` — nothing is fetched at runtime.
 
 ---
 
-## Structure
+## Code map
 
 ```
 lib/
-├── data/car_data.dart      ← the only file you normally edit
-├── models/car.dart         ← Variant, ImportCosting, Quote, …
-├── state/selection.dart    ← the buyer's build, shared by Build + Order
-├── theme/app_theme.dart    ← palette and type scale
-├── theme/responsive.dart   ← breakpoints and page shells
+├── main.dart               ← app entry; sets theme + text-scale clamp
+├── data/car_data.dart      ← the only file you normally edit (all content)
+├── models/car.dart         ← the types: Variant, ImportCosting, Quote, …
+├── state/selection.dart    ← the buyer's build + live rates (a ChangeNotifier)
+├── services/rates.dart     ← fetches live exchange rates from a CDN
+├── theme/
+│   ├── app_theme.dart      ← palette, type scale, one place for all styling
+│   └── responsive.dart     ← breakpoints (compact/medium/expanded) + shells
 ├── widgets/
-│   ├── kit.dart            ← Panel, Ledger, Figure, GoldButton, Rule, …
-│   └── photo.dart          ← asset photos with graceful fallback
+│   ├── kit.dart            ← the component library: Panel, Ledger, Figure,
+│   │                          GoldButton, Rule, Caps, Meter, Reveal, …
+│   └── photo.dart          ← asset photos with a graceful missing-file plate
+├── utils/actions.dart      ← call / WhatsApp / email / share / the brochure
 └── screens/
+    ├── shell.dart          ← tab host: bottom bar on phone, top nav on desktop
     ├── showcase_screen.dart
     ├── gallery_screen.dart
     ├── specs_screen.dart
@@ -290,6 +296,29 @@ assets/
 ├── brand/                  ← Mega Trust logo (+ dark-ground variant)
 └── fonts/                  ← Bodoni Moda + Jost, statically instanced
 ```
+
+### How it fits together — read it in this order
+
+1. **`data/car_data.dart`** is one big `CarListing` value. Everything visible
+   — prices, specs, finishes, copy, contact details — is a field on it. No UI
+   file hard-codes content; they all read `car.…`.
+2. **`models/car.dart`** defines the shapes those fields take, plus the money
+   maths: `ImportCosting.quote()` turns an RMB price into the EGP line-item
+   breakdown you see on the Order screen.
+3. **`state/selection.dart`** is the single source of truth for what the buyer
+   has chosen and which exchange rates are in force. It is a `ChangeNotifier`
+   shared through `SelectionScope`, so Build and Order are two windows onto the
+   same object — change a finish on one and the price updates on the other.
+4. **`theme/`** holds every colour, font and breakpoint. If a screen needs a
+   style, it comes from here — no ad-hoc colours in the screens.
+5. **`widgets/kit.dart`** is the vocabulary the screens are written in. Learn
+   these dozen widgets and the screens read like plain English.
+6. **`screens/`** just arranges kit widgets and reads from `car` and
+   `Selection`. They hold layout, not content or styling.
+
+The rule the whole app follows: **content lives in `data`, style lives in
+`theme`, state lives in `state`, and screens only arrange.** That separation is
+why one person can re-price the car or swap a photo without touching UI code.
 
 ---
 

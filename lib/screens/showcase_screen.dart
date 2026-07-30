@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../data/car_data.dart';
-import '../state/selection.dart';
 import '../models/car.dart';
+import '../state/selection.dart';
 import '../theme/app_theme.dart';
 import '../theme/responsive.dart';
 import '../utils/actions.dart';
@@ -126,7 +126,7 @@ class _Hero extends StatelessWidget {
               child: Plate(photo: car.photos.first),
             ),
             // Only the very bottom is veiled, to blend the plate into the page.
-            Positioned.fill(
+            const Positioned.fill(
               child: IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
@@ -158,7 +158,6 @@ class _Hero extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(margin, Gap.xl, margin, Gap.lg),
       child: Bounded(
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
               flex: 5,
@@ -376,7 +375,6 @@ class _Dimensions extends StatelessWidget {
     // Wide: set the dimensions beside a photograph of the car in profile.
     return IntrinsicHeight(
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(flex: 5, child: body),
           const SizedBox(width: Gap.xl),
