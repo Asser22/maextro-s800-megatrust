@@ -362,15 +362,3 @@ Figures in `car_data.dart` come from public reference material:
 **Confirm every figure against the official Maextro order sheet for the exact
 model year and build you are importing before you quote a customer.** The 2026
 refresh changed the EREV battery (65 → 63.3 kWh) and the LiDAR.
-
----
-
-## Not built yet
-
-- **Arabic / RTL.** Worth doing for Alexandria walk-in customers. Flutter
-  handles RTL well; it needs an Arabic face and the strings extracted.
-- **Payment or deposit capture.** The reservation form composes an email; it
-  does not take money.
-- **A backend.** Everything is local. No server, no analytics, and no customer
-  data leaves the device except through the mail or WhatsApp app the buyer
-  chooses.
